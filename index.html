@@ -224,8 +224,24 @@ h3{margin:0;font-weight:800;font-size:17.5px}
 .prow button{width:68px;height:68px;border-radius:16px;border:1px solid var(--line);background:var(--lt);cursor:pointer;display:grid;place-items:center;transition:transform .12s}
 .prow button:hover{transform:translateY(-2px)}
 .prow .pc{width:62px;height:62px}
-.foot{max-width:1200px;margin:0 auto;padding:4px max(3.5vw,12px) 26px;font-size:13px;color:var(--mut)}.foot a{color:inherit}
+.foot{margin:0;padding:2px 4px 10px;font-size:13px;color:var(--mut)}.foot a{color:inherit}
 #lvnote{margin:8px 0 0}
+/* tablets and computers: the page itself never scrolls. The board is sized to the screen height and the side panel scrolls by itself.
+   --ex = height of the cards around the board minus the eval-bar column, per screen. */
+body[data-view=play]{--ex:94px}body[data-view=learn]{--ex:142px}body[data-view=puzzles]{--ex:120px}
+@media (min-width:900px) and (min-height:600px),(min-width:600px) and (max-width:899.98px) and (min-height:760px){
+ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ .top,.vnote,.tabs-bot{flex:none}
+ .app{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;container-type:size}
+ .side{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+@media (min-width:900px) and (min-height:600px){
+ .app{max-width:1320px;padding:16px max(2.5vw,16px);grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 28px}
+ .stage{position:static;max-width:none;width:min(620px,calc(100cqh - 32px - var(--ex)),calc(100cqw - max(5vw,32px) - 28px - 330px))}
+ .side{align-self:stretch;padding:0 4px 0 6px;margin:0 -6px 0 -4px}}
+@media (min-width:600px) and (max-width:899.98px) and (min-height:760px){
+ .app{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px max(3vw,16px)}
+ .stage{flex:none;max-width:none;width:min(640px,100%,calc(100cqh - 36px - var(--ex) - clamp(240px,30cqh,330px)))}
+ .side{flex:1 1 0;width:100%;max-width:780px;padding:0 4px 0 6px}}
 @media(max-width:600px){.brand{font-size:19px}h2{font-size:26px}.card{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -328,9 +344,9 @@ OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISE
         <div class="sheet" id="moves"></div>
       </div>
     </section>
+    <footer class="foot">ניתוח המשחקים מבוסס על <a href="https://stockfishchess.org/" target="_blank" rel="noopener">Stockfish</a>, מנוע שחמט חינמי בקוד פתוח (רישיון <bdi>GPLv3</bdi>). קוד המקור: <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">Stockfish</a> · <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js</a>. אם הוא לא נטען, המאמן משתמש במנוע מובנה פשוט יותר. ציורי הכלים מבוססים על הסט של <a href="https://commons.wikimedia.org/wiki/File:Chess_klt45.svg" target="_blank" rel="noopener"><bdi>Colin M.L. Burnett</bdi></a> (רישיון <bdi>BSD</bdi>).</footer>
   </div>
 </main>
-<footer class="foot">ניתוח המשחקים מבוסס על <a href="https://stockfishchess.org/" target="_blank" rel="noopener">Stockfish</a>, מנוע שחמט חינמי בקוד פתוח (רישיון <bdi>GPLv3</bdi>). קוד המקור: <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">Stockfish</a> · <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js</a>. אם הוא לא נטען, המאמן משתמש במנוע מובנה פשוט יותר. ציורי הכלים מבוססים על הסט של <a href="https://commons.wikimedia.org/wiki/File:Chess_klt45.svg" target="_blank" rel="noopener"><bdi>Colin M.L. Burnett</bdi></a> (רישיון <bdi>BSD</bdi>).</footer>
 <nav class="tabs tabs-bot" aria-label="מצבים"><a href="#learn"><svg class="ic" aria-hidden="true"><use href="#i-book" width="100%" height="100%"/></svg><span>שיעורים</span></a><a href="#puzzles"><svg class="ic" aria-hidden="true"><use href="#i-puzzle" width="100%" height="100%"/></svg><span>חידות</span></a><a href="#play"><svg class="ic" aria-hidden="true"><use href="#mn" width="100%" height="100%"/></svg><span>משחק</span></a></nav>
 <div class="modal" id="promo" hidden><div class="mbox" role="dialog" aria-label="בחירת כלי"><p>הרגלי הגיע לסוף! למה להפוך אותו?</p><div class="prow"><button data-p="q" aria-label="מלכה"></button><button data-p="r" aria-label="צריח"></button><button data-p="b" aria-label="רץ"></button><button data-p="n" aria-label="פרש"></button></div><button class="btn" data-p="">ביטול</button></div></div>
 
@@ -1290,7 +1306,7 @@ $('cbad').onclick=()=>gPreview('bad');$('cgood').onclick=()=>gPreview('good');$(
 
 /* ---------- views ---------- */
 const V={learn:lEnter,puzzles:()=>{pHead();if(PZ.mode==='mine'&&(!PZ.z||(PZ.ok&&mpDue().length)))mineNext();else pEnter(true);if(PZ.mode==='inf')infFill()},play:gEnter};
-function show(v){if(!V[v])v='learn';if(view&&view!==v&&VOICE.eng.ok())VOICE.eng.stop();view=v;document.body.dataset.view=v;
+function show(v){if(!V[v])v='learn';const sd=document.querySelector('.side');if(sd&&view!==v)sd.scrollTop=0;if(view&&view!==v&&VOICE.eng.ok())VOICE.eng.stop();view=v;document.body.dataset.view=v;
   for(const k in V)$('v-'+k).hidden=k!==v;
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   V[v]()}
