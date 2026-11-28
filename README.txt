@@ -42,7 +42,7 @@ https://github.com/nmrugg/stockfish.js/releases/download/v19.0.1/stockfish-19-li
 עדכון האפליקציה
 ---------------
 העלו את הקבצים החדשים במקום הישנים, ושנו ב-sw.js את השורה
-const V = 'chess-coach-v13';  ל-v14, v15 וכן הלאה, כדי שהטלפונים יורידו את הגרסה החדשה.
+const V = 'chess-coach-v14';  ל-v15, v16 וכן הלאה, כדי שהטלפונים יורידו את הגרסה החדשה.
 
 רישיונות
 --------

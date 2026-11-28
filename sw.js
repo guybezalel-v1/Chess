@@ -1,5 +1,5 @@
 // מאמן השחמט: offline cache. Bump the version to push an update.
-const V = 'chess-coach-v13';
+const V = 'chess-coach-v14';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const EXT = /(^|\.)cdnjs\.cloudflare\.com$/;
 const ENGINE = ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm'];  // optional: kept for offline use if present
