@@ -88,6 +88,7 @@ body[data-view=play] .evalbar{display:block}
 .pc{position:relative;z-index:1;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.38))}
 .crd{position:absolute;display:flex;pointer-events:none;font:700 clamp(9px,2.3cqw,11.5px)/1 'OSHe',system-ui,sans-serif;color:#e2c896;opacity:.8}
 .crd span{flex:1;display:grid;place-items:center}
+.arw{position:absolute;left:var(--pad);top:var(--pad);width:calc(100% - 2*var(--pad));height:calc(100% - 2*var(--pad));pointer-events:none;z-index:4;overflow:visible}
 .crd-f{left:var(--pad);right:var(--pad);bottom:0;height:var(--pad)}
 .crd-r{top:var(--pad);bottom:var(--pad);left:0;width:var(--pad);flex-direction:column}
 /* above and below the board */
@@ -161,6 +162,10 @@ h3{margin:0;font-weight:800;font-size:17.5px}
 .stat .ic{width:26px;height:26px;color:var(--acc)}
 .stat.fire .ic{color:var(--warn)}
 .stat b{display:block;font-size:22px;font-weight:800;line-height:1}
+.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stats.three .stat{padding:9px 8px;gap:7px}.stats.three .ic{width:22px;height:22px}
+.pmnote{margin:0 0 12px}
+#pmode button{position:relative;padding-inline:8px}
+.seg button .cnt{position:absolute;top:-6px;left:-4px;box-shadow:0 0 0 2px var(--card);display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--bad);color:#fff;font-size:10.5px;font-weight:800;line-height:1}
 .stat span{font-size:12.5px;font-weight:700;color:var(--mut)}
 .levels{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
 .lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;align-items:center;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card2);text-align:start;cursor:pointer}
@@ -182,6 +187,7 @@ h3{margin:0;font-weight:800;font-size:17.5px}
 .gico{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:var(--good);color:#fff;font-weight:800;font-size:13px;letter-spacing:-.04em}
 .badge{font-weight:800;font-size:15.5px;color:var(--good)}
 .grade.best .gico{background:var(--acc);color:var(--accink)}.grade.best .badge{color:var(--acc)}
+.grade.great .gico{background:#0f9488;color:#fff}.grade.great .badge{color:#0f9488}
 .grade.inacc .gico{background:var(--warn)}.grade.inacc .badge{color:var(--warn)}
 .grade.mist .gico{background:var(--bad)}.grade.mist .badge{color:var(--bad)}
 .grade.blun .gico{background:var(--blun)}.grade.blun .badge{color:var(--blun)}
@@ -193,12 +199,20 @@ h3{margin:0;font-weight:800;font-size:17.5px}
 .evl{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--mut)}
 .evl i{flex:none;width:12px;height:12px;border-radius:4px;background:linear-gradient(90deg,#fbf6ec 50%,#1d140d 50%);box-shadow:0 0 0 1px var(--line)}
 /* score sheet */
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.gchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:700}
+.gchip b{min-width:22px;height:22px;padding:0 5px;border-radius:99px;display:grid;place-items:center;font-size:11.5px;font-weight:800;letter-spacing:-.04em;color:#fff;background:var(--good)}
+.gchip.great b{background:#0f9488}.gchip.best b{background:var(--acc);color:var(--accink)}.gchip.inacc b{background:var(--warn)}.gchip.mist b{background:var(--bad)}.gchip.blun b{background:var(--blun)}
+.gkeys{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.gkeys li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;line-height:1.45}
+.gkeys li.clean{justify-content:center;padding:12px;font-weight:700}
+.gkeys .btn{flex:none;min-height:36px;padding:4px 12px;font-size:13.5px}
 .sheet{direction:ltr;margin-top:10px;max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:14.5px}
 .sheet .mrow{display:grid;grid-template-columns:3.2em 1fr 1fr}
 .sheet .mrow:nth-child(even){background:var(--card2)}
 .sheet span{padding:6px 12px}
 .sheet .mn{padding-right:8px;text-align:right;color:var(--mut);border-right:1px solid var(--line)}
-.mvv.inacc{color:var(--warn)}.mvv.mist{color:var(--bad)}.mvv.blun{color:var(--blun)}
+.mvv.great{color:#0f9488}.mvv.inacc{color:var(--warn)}.mvv.mist{color:var(--bad)}.mvv.blun{color:var(--blun)}
 .empty{margin:0;padding:12px 14px;color:var(--mut);direction:rtl}
 .sub{margin-top:18px}
 /* promotion dialog */
@@ -243,7 +257,7 @@ OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISE
 <main class="app">
   <div class="stage">
     <div class="bar" id="top"></div>
-    <div class="boardwrap"><div class="evalbar" id="evalbar" aria-hidden="true"><span id="cbar"></span></div><div class="frame"><div class="board" id="board" dir="ltr" role="grid" aria-label="לוח שחמט"></div><div class="crd crd-r" id="crr" aria-hidden="true"></div><div class="crd crd-f" id="crf" aria-hidden="true"></div></div></div>
+    <div class="boardwrap"><div class="evalbar" id="evalbar" aria-hidden="true"><span id="cbar"></span></div><div class="frame"><div class="board" id="board" dir="ltr" role="grid" aria-label="לוח שחמט"></div><svg class="arw" id="arw" viewBox="0 0 8 8" aria-hidden="true" focusable="false"></svg><div class="crd crd-r" id="crr" aria-hidden="true"></div><div class="crd crd-f" id="crf" aria-hidden="true"></div></div></div>
     <div class="bar" id="bot" aria-live="polite"></div>
   </div>
   <div class="side">
@@ -263,7 +277,8 @@ OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISE
     </section>
     <section id="v-puzzles" class="view" hidden>
       <div class="card">
-        <div class="seg full" id="pmode"><button data-v="set">חידות מוכנות</button><button data-v="inf">אימון אינסופי</button></div>
+        <div class="seg full" id="pmode"><button data-v="set">מוכנות</button><button data-v="inf">אינסופי</button><button data-v="mine">הטעויות שלי<span class="cnt" id="pmc" hidden></span></button></div>
+        <div id="pmine" hidden><div class="stats three" id="pmstats"></div><p class="sm mut pmnote">כל טעות שלכם במשחק עם המאמן נשמרת כאן כחידה. חידה שפתרתם בלי לטעות חוזרת אחרי יום, 3 ימים, שבוע ו-3 שבועות, ואז היא נלמדה.</p></div>
         <div id="pinf" hidden>
           <div class="stats" id="pstats"></div>
           <div class="seg full" id="ptrack"><button data-v="mate">מסלול מטים</button><button data-v="win">זכייה בחומר</button></div>
@@ -291,6 +306,14 @@ OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISE
         </div>
         <div class="btns"><button class="btn pri" id="cretry" hidden><svg class="ic" aria-hidden="true"><use href="#i-undo" width="100%" height="100%"/></svg>בטלו ונסו שוב</button><button class="btn" id="cbad" hidden><svg class="ic" aria-hidden="true"><use href="#i-eye" width="100%" height="100%"/></svg>מה היה קורה?</button><button class="btn" id="cgood" hidden><svg class="ic" aria-hidden="true"><use href="#i-play" width="100%" height="100%"/></svg>הראו מהלך טוב יותר</button><button class="btn" id="ghint"><svg class="ic" aria-hidden="true"><use href="#i-hint" width="100%" height="100%"/></svg>רמז</button><button class="btn" id="gundo"><svg class="ic" aria-hidden="true"><use href="#i-undo" width="100%" height="100%"/></svg>בטלו מהלך</button></div>
       </div>
+      <div class="card" id="gsum" hidden>
+        <div class="phead"><h3>סיכום המשחק</h3><span id="gsacc"></span></div>
+        <div class="prog"><span id="gsbar"></span></div>
+        <div class="gchips" id="gschips"></div>
+        <h3 class="sub">רגעי מפתח</h3>
+        <ol class="gkeys" id="gskeys"></ol>
+        <div class="btns"><button class="btn pri" id="gsprac"><svg class="ic" aria-hidden="true"><use href="#i-puzzle" width="100%" height="100%"/></svg><span class="bl">תרגלו את הטעויות</span></button><button class="btn" id="gsclose">סגרו</button></div>
+      </div>
       <div class="card">
         <h3>הגדרות המשחק</h3>
         <div class="row"><span class="lab">רמת היריב</span><div class="seg" id="glvl"><button data-v="0">קל</button><button data-v="1">בינוני</button><button data-v="2">קשה</button><button data-v="3">אלוף</button></div></div>
@@ -298,7 +321,7 @@ OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISE
         <div class="row"><span class="lab">אני משחק עם</span><div class="seg" id="gcol"><button data-v="w">לבן</button><button data-v="b">שחור</button></div></div>
         <label class="row sw"><span class="lab">הערות המאמן</span><input type="checkbox" id="gcoach" checked><span class="tg"></span></label>
         <p id="gnote" class="sm mut" hidden>הצבע החדש ייכנס לתוקף במשחק הבא.</p>
-        <div class="btns"><button class="btn pri" id="gnew"><svg class="ic" aria-hidden="true"><use href="#i-plus" width="100%" height="100%"/></svg>משחק חדש</button><button class="btn" id="gflip"><svg class="ic" aria-hidden="true"><use href="#i-flip" width="100%" height="100%"/></svg>הפכו את הלוח</button></div>
+        <div class="btns"><button class="btn pri" id="gnew"><svg class="ic" aria-hidden="true"><use href="#i-plus" width="100%" height="100%"/></svg>משחק חדש</button><button class="btn" id="gflip"><svg class="ic" aria-hidden="true"><use href="#i-flip" width="100%" height="100%"/></svg>הפכו את הלוח</button><button class="btn" id="gsumb"><svg class="ic" aria-hidden="true"><use href="#i-trophy" width="100%" height="100%"/></svg>סיכום</button></div>
         <h3 class="sub">דף המהלכים</h3>
         <div class="sheet" id="moves"></div>
       </div>
@@ -471,7 +494,7 @@ const GLY={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},VS='︎';
 const bd=t=>'<bdi>'+t+'</bdi>',opp=c=>c==='w'?'b':'w',lk=p=>p.toLowerCase();
 const RM=matchMedia('(prefers-reduced-motion: reduce)'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('chess-coach-he')||'{}')||{}}catch(e){SAVE={}}
-SAVE.ld=SAVE.ld||[];SAVE.pd=SAVE.pd||[];
+SAVE.ld=SAVE.ld||[];SAVE.pd=SAVE.pd||[];SAVE.mp=SAVE.mp||[];
 const save=()=>{try{localStorage.setItem('chess-coach-he',JSON.stringify(SAVE))}catch(e){}};
 let view='';
 /* ---------- voice coach ----------
@@ -547,7 +570,7 @@ const UI={s:null,legal:[],orient:'w',sel:-1,last:null,marks:{},mover:null,lock:f
 const BE=$('board');
 BE.innerHTML=Array.from({length:64},(_,k)=>`<button class="sq" data-k="${k}"></button>`).join('');
 const vis=i=>UI.orient==='w'?i:63-i;
-function setBoard(s,o={}){UI.s=s;UI.legal=legal(s);UI.sel=-1;UI.last=o.last||null;UI.marks=o.marks||{};if(o.orient)UI.orient=o.orient;draw(o.anim)}
+function setBoard(s,o={}){UI.s=s;UI.legal=legal(s);UI.sel=-1;UI.last=o.last||null;UI.marks=o.marks||{};UI.arrows=o.arrows||[];if(o.orient)UI.orient=o.orient;draw(o.anim)}
 function draw(anim){const s=UI.s;if(!s)return;
   const tg=UI.sel>=0?UI.legal.filter(m=>m.f===UI.sel):[];
   const ck=inCheck(s,s.t)?s.b.indexOf(s.t==='w'?'K':'k'):-1;
@@ -564,10 +587,19 @@ function draw(anim){const s=UI.s;if(!s)return;
     el.setAttribute('aria-label',sqn(i)+(p?' '+(p<'a'?'לבן':'שחור')+' '+NAME[lk(p)]:''))}
   const cf=[0,1,2,3,4,5,6,7].map(c=>`<span>${FILES[vis(56+c)&7]}</span>`).join(''),cr=[0,1,2,3,4,5,6,7].map(c=>`<span>${8-(vis(c*8)>>3)}</span>`).join('');
   if($('crf').innerHTML!==cf){$('crf').innerHTML=cf;$('crr').innerHTML=cr}
+  drawArrows();
   if(anim&&!RM.matches){const a=vis(anim.f),z=vis(anim.t),el=BE.children[z],pc=el&&el.querySelector('.pc');
     if(pc&&pc.animate){const w=el.offsetWidth;pc.style.zIndex=5;
       const an=pc.animate([{transform:`translate(${((a&7)-(z&7))*w}px,${((a>>3)-(z>>3))*w}px)`},{transform:'none'}],{duration:210,easing:'cubic-bezier(.2,.7,.2,1)'});
       an.onfinish=()=>{pc.style.zIndex=''}}}}
+/* arrows: g = better move, r = threat / opponent's idea, b = hint, y = the move you took back */
+const ARC={g:'#15803d',r:'#d32f2f',b:'#2457e6',y:'#e08a00'};
+function drawArrows(){const sv=$('arw');if(!sv)return;
+  sv.innerHTML=(UI.arrows||[]).map(a=>{const P=i=>{const d=vis(i);return[(d&7)+.5,(d>>3)+.5]},[x1,y1]=P(a.f),[x2,y2]=P(a.t);
+    const L=Math.hypot(x2-x1,y2-y1);if(!L)return'';const ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,w=.1,hw=.27,hl=.44;
+    const sx=x1+ux*.16,sy=y1+uy*.16,tx=x2-ux*.08,ty=y2-uy*.08,ex=tx-ux*hl,ey=ty-uy*hl;
+    const pt=[[sx+nx*w,sy+ny*w],[ex+nx*w,ey+ny*w],[ex+nx*hw,ey+ny*hw],[tx,ty],[ex-nx*hw,ey-ny*hw],[ex-nx*w,ey-ny*w],[sx-nx*w,sy-ny*w]];
+    return`<polygon points="${pt.map(q=>q[0].toFixed(3)+','+q[1].toFixed(3)).join(' ')}" fill="${ARC[a.c]||ARC.g}" fill-opacity=".8" stroke="rgba(255,255,255,.55)" stroke-width=".02" stroke-linejoin="round"/>`}).join('')}
 function celebrate(){if(RM.matches)return;const f=document.querySelector('.frame');f.classList.remove('win');void f.offsetWidth;f.classList.add('win')}
 function askPromo(c){return new Promise(res=>{const M=$('promo');
   M.querySelectorAll('[data-p]').forEach(b=>{const p=b.dataset.p;if(p)b.innerHTML=`<svg class="pc"><use href="#${c}${p}" width="100%" height="100%"/></svg>`;b.onclick=()=>{M.hidden=true;res(p||null)}});
@@ -742,7 +774,7 @@ const PUZ=[
 {n:'סולם צריחים',k:'m2',fen:'7k/8/8/8/8/8/R7/1R4K1 w - - 0 1',tip:'שני צריחים עובדים כמו סולם: אחד סוגר שורה, והשני נותן מט בשורה הבאה.'},
 {n:'הקרבה ומט',k:'m2',fen:'r5k1/5ppp/8/8/8/8/3R1PPP/3Q2K1 w - - 0 1',tip:'הקרבה: נותנים את הצריח כדי למשוך את הצריח השחור, ואז המלכה נותנת מט בשורה האחרונה.'}];
 const MAXL=5,NEED=5;
-const PZ={mode:SAVE.pm==='inf'?'inf':'set',i:Math.min(SAVE.pi||0,PUZ.length-1),z:null,s:null,start:null,step:0,ok:false,last:null,or:'w',miss:false,played:[],prompt:'',fb:null,rp:null};
+const PZ={mode:['inf','mine'].includes(SAVE.pm)?SAVE.pm:'set',mi:null,i:Math.min(SAVE.pi||0,PUZ.length-1),z:null,s:null,start:null,step:0,ok:false,last:null,or:'w',miss:false,played:[],prompt:'',fb:null,rp:null};
 const INF={track:SAVE.it==='win'?'win':'mate',max:Math.min(MAXL,SAVE.imax||1),cnt:SAVE.icnt||{},solved:SAVE.isol||0,streak:0,pool:{win:[]},wait:false,tries:0,fill:false};
 INF.lvl=Math.min(INF.max,SAVE.ilvl||1);for(let n=1;n<=MAXL;n++)INF.pool[n]=[];
 const infSave=()=>{SAVE.it=INF.track;SAVE.imax=INF.max;SAVE.icnt=INF.cnt;SAVE.isol=INF.solved;SAVE.ilvl=INF.lvl;save()};
@@ -767,9 +799,11 @@ function pList(){const ck='<svg class="ic" aria-hidden="true"><use href="#i-chec
   $('plist').innerHTML=PUZ.map((z,i)=>{const dn=SAVE.pd.includes(i);return`<li><button class="lrow${i===PZ.i?' on':''}${dn?' done':''}" data-i="${i}"><b>${dn?ck:i+1}</b>${z.n}</button></li>`}).join('');
   const n=SAVE.pd.length;$('pprog').style.width=(100*n/PUZ.length)+'%';$('pprogt').textContent=`${n} מתוך ${PUZ.length}`;
   $('pk').textContent=`חידה ${PZ.i+1} מתוך ${PUZ.length}`}
-function pHead(){const inf=PZ.mode==='inf',I=h=>`<svg class="ic" aria-hidden="true"><use href="#${h}" width="100%" height="100%"/></svg>`;
-  $('pinf').hidden=!inf;$('plistc').hidden=inf;$('pnext').querySelector('.bl').textContent=inf?'חידה חדשה':'לחידה הבאה';
+function pHead(){const inf=PZ.mode==='inf',mine=PZ.mode==='mine',I=h=>`<svg class="ic" aria-hidden="true"><use href="#${h}" width="100%" height="100%"/></svg>`;
+  $('pinf').hidden=!inf;$('pmine').hidden=!mine;$('plistc').hidden=PZ.mode!=='set';$('pnext').querySelector('.bl').textContent=inf?'חידה חדשה':mine?'החידה הבאה':'לחידה הבאה';
+  const due=mpDue().length;$('pmc').hidden=!due;$('pmc').textContent=due;
   document.querySelectorAll('#pmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PZ.mode));
+  if(mine)return mHead();
   if(!inf)return pList();
   document.querySelectorAll('#ptrack button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===INF.track));
   $('pstats').innerHTML=`<div class="stat">${I('i-trophy')}<div><b>${INF.solved}</b><span>חידות פתורות</span></div></div><div class="stat fire">${I('i-flame')}<div><b>${INF.streak}</b><span>רצף בלי טעות</span></div></div>`;
@@ -777,6 +811,25 @@ function pHead(){const inf=PZ.mode==='inf',I=h=>`<svg class="ic" aria-hidden="tr
   $('plv').innerHTML=Array.from({length:MAXL},(_,i)=>{const n=i+1,c=Math.min(INF.cnt[n]||0,NEED),lock=n>INF.max,dn=c>=NEED;
     return`<li><button class="lvl${n===INF.lvl?' on':''}${dn?' done':''}" data-n="${n}"${lock?' disabled':''} aria-label="${lock?'שלב נעול':'מט '+mph(n)}"><b>${lock?I('i-lock'):dn?I('i-check'):n}</b><span>מט ב-${n}</span><i><i style="width:${100*c/NEED}%"></i></i></button></li>`}).join('');
   $('pk').textContent=INF.track==='mate'?`שלב ${INF.lvl} מתוך ${MAXL}`:'אימון טקטי'}
+/* ---- puzzles from the player's own mistakes, repeated with growing gaps ---- */
+const MP_DAY=864e5,MP_GAP=[1,3,7,21];
+const mpDue=()=>SAVE.mp.filter(x=>x.due<=Date.now()).sort((a,b)=>a.due-b.due);
+function whenTxt(t){const m=Math.max(0,Math.round((t-Date.now())/6e4));if(m<60)return'בעוד כמה דקות';const h=Math.round(m/60);
+  if(h<24)return h===1?'בעוד שעה':h===2?'בעוד שעתיים':`בעוד ${h} שעות`;const d=Math.round(h/24);return d===1?'מחר':d===2?'בעוד יומיים':`בעוד ${d} ימים`}
+function mpAdd(s,m,gr,cd){const fen=toFEN(s);if(SAVE.mp.some(x=>x.fen===fen))return;
+  const u=uci(m),b=WP(gr.best.sc),ok=((cd.rb&&cd.rb.list)||[]).filter(x=>x.u!==u&&b-WP(x.sc)<=3).map(x=>x.u);
+  if(!ok.includes(gr.best.u))ok.unshift(gr.best.u);
+  const pv=cd.bestPv&&cd.bestPv[0]===gr.best.u?cd.bestPv.slice(0,8):[gr.best.u];
+  SAVE.mp.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),fen,bad:u,bs:san(s,m),c:gr.c,ok,pv,box:0,due:Date.now(),at:Date.now()});
+  if(SAVE.mp.length>80)SAVE.mp.splice(0,SAVE.mp.length-80);save()}
+function mHead(){const I=h=>`<svg class="ic" aria-hidden="true"><use href="#${h}" width="100%" height="100%"/></svg>`;
+  $('pmstats').innerHTML=`<div class="stat fire">${I('i-retry')}<div><b>${mpDue().length}</b><span>לחזרה</span></div></div><div class="stat">${I('i-puzzle')}<div><b>${SAVE.mp.length}</b><span>ברשימה</span></div></div><div class="stat">${I('i-trophy')}<div><b>${SAVE.mpl||0}</b><span>נלמדו</span></div></div>`;
+  $('pk').textContent='מהטעויות שלכם'}
+function mineNext(){const d=mpDue();PZ.mi=null;
+  if(d.length){const x=d[0];PZ.mi=x.id;pStart({k:'mine',fen:x.fen,ok:x.ok,pv:x.pv,bad:x.bad,ask:`במשחק שיחקתם כאן ${bd(x.bs+(SUF[x.c]||''))}. מצאו מהלך טוב יותר.`},'תקנו את הטעות');return}
+  PZ.z=null;PZ.s=null;PZ.ok=false;const has=SAVE.mp.length;$('pt').textContent=has?'אין טעויות לחזרה עכשיו':'עדיין אין כאן חידות';
+  PZ.prompt=has?`סיימתם את החזרות. החידה הבאה תחזור ${whenTxt(Math.min(...SAVE.mp.map(x=>x.due)))}.`:'שחקו עם המאמן: כל טעות שלכם תהפוך כאן לחידה, כדי שתלמדו ממנה.';
+  $('ptip').hidden=true;$('preplay').hidden=true;PZ.fb=null;pHead();if(view==='puzzles')pEnter()}
 function pStart(z,title){PZ.z=z;PZ.s=PZ.start=parseFEN(z.fen);PZ.or=PZ.s.t;PZ.step=0;PZ.ok=false;PZ.last=null;PZ.miss=false;PZ.played=[];
   const side=PZ.s.t==='w'?'הלבן':'השחור';$('pt').textContent=title;
   PZ.prompt=z.k==='mate'?`${side} משחק — תנו מט ${mph(z.n)}.`:z.k==='win'?`${side} משחק. ${z.last?'היריב טעה — ':''}מצאו מהלך שזוכה בחומר.`:`${side} משחק. ${z.ask}`;
@@ -791,6 +844,13 @@ function pEnter(intro){UI.onMove=pMove;UI.mover=PZ.or;pBars();const z=PZ.z;
   UI.lock=PZ.ok;setBoard(PZ.s,{orient:PZ.or,last:PZ.last})}
 function pWin(m,s){celebrate();PZ.ok=true;UI.lock=true;const z=PZ.z,me=PZ.start.t;let tip='';
   if(PZ.mode==='set'){if(!SAVE.pd.includes(PZ.i))SAVE.pd.push(PZ.i);save();tip='<b>הרעיון:</b> '+z.tip}
+  else if(PZ.mode==='mine'){const x=SAVE.mp.find(q=>q.id===PZ.mi);let nt='';
+    if(x&&!z.done){z.done=1;
+      if(PZ.miss){x.box=0;x.due=Date.now()+10*6e4;nt='כדי שזה ייכנס לזיכרון, החידה תחזור עוד מעט.'}
+      else{x.box++;if(x.box>MP_GAP.length){SAVE.mp=SAVE.mp.filter(q=>q!==x);SAVE.mpl=(SAVE.mpl||0)+1;nt='<b>למדתם את הטעות הזו!</b> היא יוצאת מהרשימה.'}
+        else{x.due=Date.now()+MP_GAP[x.box-1]*MP_DAY;nt=`החידה תחזור ${whenTxt(x.due)}.`}}
+      save()}
+    tip='<b>הרעיון:</b> '+whyGood(PZ.start,z.pv,me).t+(nt?'<br>'+nt:'');PZ.rp=z.pv;$('preplay').hidden=false}
   else{if(!z.done){z.done=1;INF.solved++;if(!PZ.miss)INF.streak++;
       if(z.k==='mate'){const n=z.n;INF.cnt[n]=(INF.cnt[n]||0)+1;
         if(INF.cnt[n]>=NEED&&n===INF.max&&n<MAXL){INF.max=n+1;INF.lvl=n+1;tip=`<b>פתחתם שלב חדש: מט ${mph(n+1)}!</b> החידה הבאה תהיה מהשלב החדש.<br>`}}
@@ -801,6 +861,9 @@ function pWin(m,s){celebrate();PZ.ok=true;UI.lock=true;const z=PZ.z,me=PZ.start.
 function pMove(m){const z=PZ.z,s=PZ.s,n=make(s,m),u=uci(m);let ok,fin,why='';
   if(z.k==='ln'){ok=u===z.sol[PZ.step*2];fin=ok&&PZ.step*2+1>=z.sol.length;why='לא בדיוק. חפשו מהלך שתוקף — נסו שוב.'}
   else if(z.k==='win'){ok=z.ok.includes(u);fin=ok;why='לא בדיוק. חפשו מהלך שזוכה בחומר — בדקו אכילות, שחים ואיומים.'}
+  else if(z.k==='mine'){ok=z.ok.includes(u);
+    if(!ok&&u!==z.bad){const L=think(s,3,500).list,b=L[0],me=L.find(x=>uci(x.m)===u);ok=!!me&&WP(b.sc)-WP(me.sc)<=3}
+    fin=ok;why=u===z.bad?'זה בדיוק המהלך ששיחקתם במשחק, והוא היה טעות. נסו משהו אחר.':'לא בדיוק. חשבו מה היריב רוצה לעשות, וחפשו מהלך טוב יותר.'}
   else{const r=z.n-PZ.step,st=status(n);fin=st==='mate';ok=fin||(r>1&&forcedAfter(n,r-1));
     why=st==='stalemate'?'אופס — זה "פט": ליריב אין מהלכים אבל הוא לא בשח, וזה תיקו. נסו שוב.':r>1?`המהלך הזה לא מוביל למט ${mph(r)}. נסו שוב.`:inCheck(n,n.t)?'שח, אבל לא מט — למלך יש עדיין מוצא. נסו שוב.':'זה לא מט. חפשו שח שאין ממנו מוצא.'}
   if(!ok){if(!PZ.miss){PZ.miss=true;if(PZ.mode==='inf'){INF.streak=0;pHead()}}
@@ -816,7 +879,7 @@ function pMove(m){const z=PZ.z,s=PZ.s,n=make(s,m),u=uci(m);let ok,fin,why='';
     const nx=z.k!=='mate'?'מה עכשיו?':left===1?'ועכשיו — מט!':`עוד ${left} מהלכים עד המט.`;pfb(`היריב שיחק ${bd(san(n,r))}. `+nx,'ok',1,nx)},700)}
 function pSol(){const z=PZ.z,s=PZ.s;if(!z)return null;
   if(z.k==='ln')return UI.legal.find(m=>uci(m)===z.sol[PZ.step*2]);
-  if(z.k==='win')return UI.legal.find(m=>uci(m)===z.ok[0]);
+  if(z.k==='win'||z.k==='mine')return UI.legal.find(m=>uci(m)===z.ok[0]);
   const r=z.n-PZ.step;return mateMove(s,r,false)||mateMove(s,r,r<=2)}
 async function pReplay(){const st=playLine(PZ.start,PZ.rp,12);if(!st.length||PZ.replay)return;PZ.replay=true;const s0=PZ.s;UI.lock=true;
   setBoard(PZ.start,{orient:PZ.or});await wait(700);
@@ -837,23 +900,24 @@ async function infFill(){if(INF.fill)return;INF.fill=true;
       if(INF.wait&&INF.pool[infKey()].length)infNext()}}
   finally{INF.fill=false}}
 $('phint').onclick=()=>{if(PZ.ok||UI.lock||view!=='puzzles')return;const m=pSol();if(!m)return;UI.sel=-1;UI.marks={[m.f]:'hint'};draw();pfb(`רמז: הזיזו את ה${NAME[lk(m.p)]} שב-${bd(sqn(m.f))}.`)};
-$('psol').onclick=()=>{if(PZ.ok||UI.lock||view!=='puzzles')return;const m=pSol();if(!m)return;UI.sel=-1;UI.marks={[m.f]:'hint',[m.t]:'hint'};draw();pfb(`הפתרון: ${bd(san(PZ.s,m))}. שחקו אותו על הלוח.`)};
+$('psol').onclick=()=>{if(PZ.ok||UI.lock||view!=='puzzles')return;const m=pSol();if(!m)return;UI.sel=-1;UI.marks={[m.f]:'hint',[m.t]:'hint'};UI.arrows=[{f:m.f,t:m.t,c:'g'}];draw();pfb(`הפתרון: ${bd(san(PZ.s,m))}. שחקו אותו על הלוח.`)};
 $('pre').onclick=()=>{if(PZ.mode==='set')pLoad(PZ.i);else if(PZ.z)pStart(PZ.z,$('pt').textContent)};
-$('pnext').onclick=()=>PZ.mode==='set'?pLoad((PZ.i+1)%PUZ.length):infNext();
+$('pnext').onclick=()=>PZ.mode==='set'?pLoad((PZ.i+1)%PUZ.length):PZ.mode==='mine'?mineNext():infNext();
 $('preplay').onclick=pReplay;
 $('plist').onclick=e=>{const b=e.target.closest('[data-i]');if(b)pLoad(+b.dataset.i)};
-$('pmode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===PZ.mode)return;PZ.mode=b.dataset.v;SAVE.pm=PZ.mode;save();if(PZ.mode==='inf')infNext();else pLoad(PZ.i)};
+$('pmode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===PZ.mode)return;PZ.mode=b.dataset.v;SAVE.pm=PZ.mode;save();if(PZ.mode==='inf')infNext();else if(PZ.mode==='mine')mineNext();else pLoad(PZ.i)};
 $('ptrack').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===INF.track)return;INF.track=b.dataset.v;infSave();infNext()};
 $('plv').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;INF.lvl=+b.dataset.n;infSave();infNext()};
 
 /* ---------- Stockfish (free, open source, GPLv3), loaded from cdnjs ---------- */
-const SF_URL='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
-const SF={w:null,st:'off',q:[],job:null,skill:-1,to:0};
+const SF_URL='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js',SF19='stockfish-19-lite-single.js';
+const SF={w:null,st:'off',q:[],job:null,skill:-1,mpv:1,ver:0,to:0};
 const sfOn=()=>SF.st==='ready';
-function engLabel(){$('engl').textContent=SF.why==='tampered'?'Stockfish לא עבר בדיקת אבטחה — מנתח עם המנוע המובנה':{loading:'טוען את Stockfish…',ready:'מנתח עם Stockfish',failed:'מנתח עם המנוע המובנה',off:'מנתח עם המנוע המובנה'}[SF.st];
+function engLabel(){$('engl').textContent=SF.why==='tampered'?'Stockfish לא עבר בדיקת אבטחה — מנתח עם המנוע המובנה':{loading:'טוען את Stockfish…',ready:'מנתח עם Stockfish'+(SF.ver?' '+SF.ver:''),failed:'מנתח עם המנוע המובנה',off:'מנתח עם המנוע המובנה'}[SF.st];
   const n=$('lvnote');n.hidden=SF.st!=='failed';n.textContent=SF.why==='tampered'?'קובץ Stockfish השתנה מאז הטעינה הראשונה, ולכן הוא לא מורץ. ברמות "קשה" ו"אלוף" משחק המנוע המובנה.':'Stockfish לא נטען, אז ברמות "קשה" ו"אלוף" משחק המנוע המובנה.'}
-/* Integrity: the engine file's SHA-256 fingerprint is recorded on first download and must match on every later load.
-   A copy placed next to index.html (stockfish.js) is preferred, so the app need not depend on the CDN at all. */
+/* Engines, in order: Stockfish 19 (stockfish-19-lite-single.js + .wasm next to index.html, same origin),
+   then Stockfish 10 (stockfish.js next to index.html, or the CDN), then the built-in engine.
+   Integrity for Stockfish 10: the file's SHA-256 fingerprint is recorded on first download and must match on every later load. */
 const SF_STRICT=true,SF_PIN='chess-coach-sf';
 async function sfCode(){if(!(self.crypto&&crypto.subtle))return null;
   for(const url of['stockfish.js',SF_URL]){let r;try{r=await fetch(url)}catch(e){continue}
@@ -864,56 +928,70 @@ async function sfCode(){if(!(self.crypto&&crypto.subtle))return null;
     if(!pin)try{localStorage.setItem(SF_PIN,h)}catch(e){}
     return new TextDecoder().decode(buf)}
   return null}
+async function sf19(){try{const r=await fetch(SF19);if(!r.ok)return null;const t=await r.text();if(t.length<2000||t.trimStart()[0]==='<')return null}catch(e){return null}
+  try{return new Worker(SF19)}catch(e){return null}}
+function sfBoot(w,ms){return new Promise(ok=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(t);if(!v)try{w.terminate()}catch(e){}ok(v)};
+  const t=setTimeout(()=>fin(false),ms);
+  w.onmessage=e=>{const x=String(e.data);if(/(^|\n)readyok/.test(x))fin(true);else if(/(^|\n)uciok/.test(x))w.postMessage('isready')};
+  w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();fin(false)};
+  try{w.postMessage('uci')}catch(e){fin(false)}})}
 async function sfStart(){if(SF.st!=='off')return;SF.st='loading';engLabel();
-  let code=null;try{code=await sfCode()}catch(e){SF.why='tampered';return sfFail()}
-  if(code)try{SF.w=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})))}catch(e){}
-  if(!SF.w&&!SF_STRICT)try{SF.w=new Worker(URL.createObjectURL(new Blob([`importScripts(${JSON.stringify(SF_URL)});`],{type:'text/javascript'})))}catch(e){}
-  if(!SF.w)return sfFail();
-  SF.w.onmessage=e=>String(e.data).split('\n').forEach(sfLine);
-  SF.w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();sfFail()};
-  SF.to=setTimeout(()=>{if(SF.st!=='ready')sfFail()},30000);
-  SF.w.postMessage('uci')}
+  let w=await sf19(),ver=19;
+  if(w&&!await sfBoot(w,25000))w=null;
+  if(!w){ver=10;let code=null;try{code=await sfCode()}catch(e){SF.why='tampered'}
+    if(code)try{w=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})))}catch(e){}
+    if(!w&&!SF_STRICT&&!SF.why)try{w=new Worker(URL.createObjectURL(new Blob([`importScripts(${JSON.stringify(SF_URL)});`],{type:'text/javascript'})))}catch(e){}
+    if(w&&!await sfBoot(w,30000))w=null}
+  if(!w)return sfFail();
+  SF.w=w;SF.ver=ver;SF.skill=-1;SF.mpv=1;
+  w.onmessage=e=>String(e.data).split('\n').forEach(sfLine);
+  w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();sfFail()};
+  SF.st='ready';engLabel();if(view==='play')gPre();sfNext()}
 function sfFail(){if(SF.st==='failed')return;SF.st='failed';clearTimeout(SF.to);try{SF.w&&SF.w.terminate()}catch(e){}SF.w=null;
   const js=(SF.job?[SF.job]:[]).concat(SF.q);SF.job=null;SF.q=[];js.forEach(j=>{clearTimeout(j.to);j.res(null)});engLabel()}
-function sfLine(l){l=l.trim();if(!l)return;
-  if(l==='uciok'){SF.w.postMessage('isready');return}
-  if(l==='readyok'){if(SF.st==='loading'){SF.st='ready';clearTimeout(SF.to);engLabel();if(view==='play')gPre()}sfNext();return}
+function sfLine(l){l=l.trim();if(!l||l==='uciok'||l==='readyok')return;
   const j=SF.job;if(!j)return;
-  if(l.startsWith('info ')&&l.includes(' score ')&&!/ (lower|upper)bound/.test(l)){const mp=l.match(/ multipv (\d+)/);if(mp&&mp[1]!=='1')return;
+  if(l.startsWith('info ')&&l.includes(' score ')&&!/ (lower|upper)bound/.test(l)){const mp=l.match(/ multipv (\d+)/),k=mp?+mp[1]:1;
     const m=l.match(/ score (cp|mate) (-?\d+)/),pv=l.match(/ pv ([a-h1-8qrbn ]+)$/);
-    if(m){const v=+m[2];j.sc=m[1]==='cp'?v:v>0?MATE-(2*v-1):-MATE-2*v;if(pv)j.pv=pv[1].trim().split(/\s+/).slice(0,12)}return}
-  if(l.startsWith('bestmove')){const b=l.split(/\s+/)[1];SF.job=null;clearTimeout(j.to);j.res({best:b&&b!=='(none)'?b:j.pv[0],sc:j.sc||0,pv:j.pv});sfNext()}}
+    if(m){const v=+m[2],sc=m[1]==='cp'?v:v>0?MATE-(2*v-1):-MATE-2*v,p=pv?pv[1].trim().split(/\s+/).slice(0,12):null;
+      if(k===1){j.sc=sc;if(p)j.pv=p}
+      if(p&&k<=4)j.lines[k-1]={sc,pv:p}}return}
+  if(l.startsWith('bestmove')){const b=l.split(/\s+/)[1];SF.job=null;clearTimeout(j.to);j.res({best:b&&b!=='(none)'?b:j.pv[0],sc:j.sc||0,pv:j.pv,lines:j.lines.filter(Boolean)});sfNext()}}
 function sfNext(){if(!sfOn()||SF.job||!SF.q.length)return;const j=SF.job=SF.q.shift();
   if(j.skill!==SF.skill){SF.w.postMessage('setoption name Skill Level value '+j.skill);SF.skill=j.skill}
+  if(j.mpv!==SF.mpv){SF.w.postMessage('setoption name MultiPV value '+j.mpv);SF.mpv=j.mpv}
   SF.w.postMessage('position fen '+j.fen);SF.w.postMessage('go movetime '+j.ms);
   j.to=setTimeout(()=>{if(SF.job===j)sfFail()},j.ms+10000)}
-function sfAsk(s,ms,skill=20){return new Promise(res=>{if(!sfOn()){res(null);return}SF.q.push({fen:toFEN(s),ms,skill,res,sc:0,pv:[]});sfNext()})}
+function sfAsk(s,ms,skill=20,mpv=1){return new Promise(res=>{if(!sfOn()){res(null);return}SF.q.push({fen:toFEN(s),ms,skill,mpv,res,sc:0,pv:[],lines:[]});sfNext()})}
 
 /* ---------- play with the coach ---------- */
 const LV=[{n:'קל',d:2,ms:300},{n:'בינוני',d:3,ms:700},{n:'קשה',d:4,ms:1500,sf:500,skill:5},{n:'אלוף',d:4,ms:1500,sf:900,skill:20}];
-const SUF={inacc:'?!',mist:'?',blun:'??'};
-const G={hist:[],mv:[],me:'w',next:null,lvl:0,coach:true,flip:false,busy:false,gen:0,over:'',marks:{},hint:null,pre:null};
+const SUF={great:'!!',inacc:'?!',mist:'?',blun:'??'};
+const G={hist:[],mv:[],me:'w',next:null,lvl:0,coach:true,flip:false,busy:false,gen:0,over:'',marks:{},arrows:[],hint:null,pre:null};
 const cur=()=>G.hist[G.hist.length-1];
 function gStatus(){const s=cur(),st=status(s);if(st)return st;const key=x=>toFEN(x).split(' ').slice(0,4).join(' '),k=key(s);
   return G.hist.filter(x=>key(x)===k).length>=3?'rep':''}
 function gEndText(st){if(st==='mate')return cur().t!==G.me?'מט — ניצחתם! כל הכבוד.':'מט — הפעם היריב ניצח. לחצו "בטלו מהלך" כדי לבדוק מה אפשר היה לעשות אחרת, או התחילו משחק חדש.';
   return{stalemate:'פט — תיקו. לצד שבתור אין מהלך חוקי, אבל הוא לא בשח.',fifty:'תיקו — 50 מהלכים בלי אכילה ובלי תזוזת רגלי.',material:'תיקו — לאף צד לא נשארו מספיק כלים כדי לתת מט.',rep:'תיקו — אותה עמדה חזרה שלוש פעמים.'}[st]}
+function threatArrows(s){if(!G.coach||G.over||s.t!==G.me)return[];const me=s.t,o=opp(me),K=s.b.indexOf(me==='w'?'K':'k'),v=q=>lk(s.b[q])==='k'?9999:VAL[lk(s.b[q])];
+  if(K>=0&&inCheck(s,me))return attackers(s.b,K,o).map(f=>({f,t:K,c:'r'}));
+  const h=hanging(s,me);if(!h.length)return[];const at=attackers(s.b,h[0],o).sort((a,b)=>v(a)-v(b));return at.length?[{f:at[0],t:h[0],c:'r'}]:[]}
 function hanging(s,c){const o=opp(c),out=[];
   for(let i=0;i<64;i++){const p=s.b[i];if(!p||col(p)!==c||lk(p)==='k')continue;const at=attackers(s.b,i,o);if(!at.length)continue;
     const minA=Math.min(...at.map(q=>lk(s.b[q])==='k'?9999:VAL[lk(s.b[q])])),v=VAL[lk(p)];
     if(!attackers(s.b,i,c).length||minA<v)out.push(i)}
   return out.sort((a,b)=>VAL[lk(s.b[b])]-VAL[lk(s.b[a])])}
+/* Win chances (0..100) from an evaluation, as on Lichess; mate = 0 or 100.
+   Grading uses the drop in win chances, so losing 2 points when +9 is not called a blunder. */
+const WP=sc=>sc>MATE-500?100:sc<-(MATE-500)?0:50+50*(2/(1+Math.exp(-0.00368208*sc))-1);
 function grade(rb,u){const Ls=rb.list,best=Ls[0],mine=Ls.find(x=>x.u===u)||Ls[Ls.length-1],M=MATE-500;
-  const r=(g,c,loss)=>({g,c,loss,best,mine});
-  if(best.sc>M&&mine.sc<=M)return r('פספסתם מט','mist',999);
-  if(mine.sc<-M&&best.sc>=-M)return r('טעות חמורה','blun',999);
-  const loss=Math.max(0,best.sc-mine.sc);
-  if(mine.u===best.u)return r('מהלך מצוין','best',0);
-  if(loss<=20)return r('מהלך מצוין','best',loss);
-  if(loss<=60)return r('מהלך טוב','good',loss);
-  if(loss<=150)return r('אי-דיוק','inacc',loss);
-  if(loss<=350)return r('טעות','mist',loss);
-  return r('טעות חמורה','blun',loss)}
+  const wl=Math.max(0,WP(best.sc)-WP(mine.sc)),loss=Math.max(0,best.sc-mine.sc);
+  const r=(g,c,o)=>Object.assign({g,c,loss,wl,best,mine},o);
+  if(mine.sc<-M&&best.sc>=-M)return r('טעות חמורה','blun');
+  const by=mine.u===best.u||wl<=2?'best':wl<=5?'good':wl<=10?'inacc':wl<=20?'mist':'blun';
+  if(best.sc>M&&mine.sc<=M)return r('פספסתם מט',by==='best'||by==='good'?'inacc':by);
+  const sec=Ls.find(x=>x.u!==best.u),only=mine.u===best.u&&!!sec&&WP(best.sc)-WP(sec.sc)>=18&&WP(best.sc)>=30;
+  return r({best:'מהלך מצוין',good:'מהלך טוב',inacc:'אי-דיוק',mist:'טעות',blun:'טעות חמורה'}[by],by,{only})}
 /* ---- explaining with the engine's expected line ---- */
 function playLine(s,pv,max){const out=[];let c=s;
   for(const u of(pv||[]).slice(0,max)){const m=legal(c).find(x=>uci(x)===u);if(!m)break;const n=make(c,m);out.push({s:c,m,san:san(c,m),n});c=n;if(status(n))break}
@@ -964,7 +1042,7 @@ function notesSay(s){const me=s.t,o=opp(me);
 function endSay(st){if(st==='mate')return cur().t!==G.me?any(['מט! ניצחתם, כל הכבוד!','איזה מט יפה! ניצחתם!']):'הפעם היריב ניצח. לא נורא, ככה לומדים. אפשר לבטל ולבדוק מה היה עדיף.';
   return{stalemate:'פט! זה נגמר בתיקו.',fifty:'תיקו, לפי חוק חמישים המהלכים.',material:'תיקו. לאף אחד לא נשארו מספיק כלים למט.',rep:'תיקו, אותה עמדה חזרה שלוש פעמים.'}[st]||''}
 function friendly(gr,s,m,n,cd,am,st){const me=s.t,P=[];
-  if(gr){P.push(any({best:['מעולה!','יפה מאוד!','בדיוק ככה!','מהלך מצוין!'],good:['מהלך טוב.','יפה.','זה עובד.'],inacc:['לא רע, אבל היה משהו טוב יותר.','כמעט!'],mist:['אוי, זו טעות.','רגע, זה לא מהלך טוב.'],blun:['אוי ואבוי!','אאוץ׳, זו טעות גדולה.']}[gr.c]));
+  if(gr){P.push(any({great:['וואו! מצאתם את המהלך היחיד.','מעולה! זה היה המהלך היחיד שעובד.'],best:['מעולה!','יפה מאוד!','בדיוק ככה!','מהלך מצוין!'],good:['מהלך טוב.','יפה.','זה עובד.'],inacc:['לא רע, אבל היה משהו טוב יותר.','כמעט!'],mist:['אוי, זו טעות.','רגע, זה לא מהלך טוב.'],blun:['אוי ואבוי!','אאוץ׳, זו טעות גדולה.']}[gr.c]));
     if(['inacc','mist','blun'].includes(gr.c)){if(gr.c!=='inacc'){const b=badSay(s,m,n,cd.refPv,me);if(b)P.push(b)}
       const bm=legal(s).find(x=>uci(x)===gr.best.u);if(bm)P.push(any(['אפשר היה למשל ','מהלך חזק יותר היה למשל ','כדאי היה לשקול, למשל, '])+sayMove(s,bm)+'.'+goodWhy(s,bm,cd.bestPv,me));
       if(gr.c!=='inacc')P.push(any(['רוצים לבטל ולנסות שוב?','אפשר לבטל ולנסות שוב.']))}
@@ -1018,7 +1096,7 @@ function stratNote(m,n,me){const k=lk(m.p),rk=x=>me==='w'?7-(x>>3):x>>3;
 function explain(s,m,gr,n,cd){const out=[],k=lk(m.p),me=s.t,rr=x=>me==='w'?7-(x>>3):(x>>3),u=uci(m);
   const bm=legal(s).find(x=>uci(x)===gr.best.u);
   const bestPv=cd.bestPv&&cd.bestPv[0]===gr.best.u?cd.bestPv:bm?[gr.best.u]:[];
-  if(gr.loss>=120&&bm){const bad=whyBad(s,m,n,cd.refPv,me);
+  if(bm&&(gr.c==='mist'||gr.c==='blun'||(gr.c==='inacc'&&gr.loss>=120))){const bad=whyBad(s,m,n,cd.refPv,me);
     if(bad)out.push('<b>מה הבעיה:</b> '+bad);
     else{const r0=cd.ra&&cd.ra.list[0],rm=r0&&legal(n).find(x=>uci(x)===r0.u);
       if(r0&&r0.sc>MATE-500)out.push('<b>מה הבעיה:</b> אחרי המהלך הזה ליריב יש מט.');
@@ -1026,6 +1104,7 @@ function explain(s,m,gr,n,cd){const out=[],k=lk(m.p),me=s.t,rr=x=>me==='w'?7-(x>
     out.push((out.length?'<b>מהלך טוב יותר, למשל:</b> ':'<b>פספסתם:</b> ')+whyGood(s,bestPv,me).t);
     G.lines={bad:cd.refPv&&cd.refPv.length?{base:n,pv:cd.refPv,mk:m}:null,good:{base:s,pv:bestPv}}}
   else{if(m.fl)out.push(m.fl==='e'?'אכילה דרך הילוכו — מהלך מיוחד של רגלי. יפה!':m.fl==='d'&&[3,4].includes(m.t&7)&&s.n<=6?'רגלי במרכז — שליטה במרכז היא עיקרון חשוב.':m.fl==='k'||m.fl==='q'?'יפה! הצרחה מגינה על המלך ומכניסה את הצריח למשחק.':'');
+    if(gr.c==='great')out.push('זה היה המהלך היחיד ששומר על העמדה. כל מהלך אחר היה גרוע בהרבה.');
     if(u===gr.best.u){const w=whyGood(s,bestPv,me);if(w.tac)out.push(w.t)}
     if(!out.filter(Boolean).length){
       if(!m.fl&&m.c)out.push(`אכלתם ${nm(m.c)}.`);
@@ -1033,7 +1112,7 @@ function explain(s,m,gr,n,cd){const out=[],k=lk(m.p),me=s.t,rr=x=>me==='w'?7-(x>
       else if(!m.fl&&s.n<=6&&k==='p'&&[3,4].includes(m.t&7)&&[3,4].includes(m.t>>3))out.push('רגלי במרכז — שליטה במרכז היא עיקרון חשוב.')}
     const sn=stratNote(m,n,me);if(sn)out.push(sn);
     if(inCheck(n,n.t)&&u!==gr.best.u)out.push('שח! היריב חייב לטפל במלך שלו.');
-    if(gr.loss>60&&bm){out.push('<b>מהלך חזק יותר, למשל:</b> '+whyGood(s,bestPv,me).t);G.lines={bad:null,good:{base:s,pv:bestPv}}}}
+    if(gr.c==='inacc'&&bm){out.push('<b>מהלך חזק יותר, למשל:</b> '+whyGood(s,bestPv,me).t);G.lines={bad:null,good:{base:s,pv:bestPv}}}}
   const tip=[];
   const queens=s.b.includes('Q')&&s.b.includes('q');
   if(s.n<=5&&k==='q'&&!m.c)tip.push('טיפ: לא כדאי להוציא את המלכה מוקדם — היריב יתקוף אותה ויפתח כלים תוך כדי.');
@@ -1047,9 +1126,9 @@ async function gPreview(kind){const L=G.lines&&G.lines[kind];if(!L||G.busy||view
   G.busy=true;UI.lock=true;
   const sg=document.querySelector('.stage');if(sg.getBoundingClientRect().top<0||sg.getBoundingClientRect().bottom>innerHeight+40)sg.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});
   bars(`<span class="btask"><b>תצוגה:</b> ${kind==='bad'?'מה היה קורה אחרי המהלך שלכם':'מהלך טוב יותר והמשכו'}</span>`,`<span>${lineText(st.slice(0,8))}</span>`);
-  setBoard(L.base,{orient:or,last:L.mk||null,marks:L.mk?{[L.mk.t]:'bad'}:{}});
-  await wait(800);
-  for(let i=0;i<st.length;i++){if(!live())break;const x=st[i];setBoard(x.n,{orient:or,last:x.m,anim:x.m,marks:i===0&&kind==='good'?{[x.m.f]:'hint',[x.m.t]:'hint'}:{}});await wait(1000)}
+  setBoard(L.base,{orient:or,last:L.mk||null,marks:L.mk?{[L.mk.t]:'bad'}:{},arrows:[{f:st[0].m.f,t:st[0].m.t,c:kind==='good'?'g':'r'}]});
+  await wait(1300);
+  for(let i=0;i<st.length;i++){if(!live())break;const x=st[i];setBoard(x.n,{orient:or,last:x.m,anim:x.m});await wait(1000)}
   if(live())await wait(1200);
   if(gen===G.gen){G.busy=false;gShow()}}
 function notes(s){const out=[],me=s.t,o=opp(me);
@@ -1060,7 +1139,7 @@ function notes(s){const out=[],me=s.t,o=opp(me);
 function choose(Ls,l){const b=Ls[0].sc;if(l>=2)return Ls[0];
   const tol=l===0?(Math.random()<.3?350:120):(Math.random()<.15?120:35),c=Ls.filter(x=>x.sc>=b-tol);
   return c[Math.floor(Math.random()*c.length)]}
-function coach(badge,cls,msg,tips,sp){if(view==='play'&&sp!==null)say(sp!==undefined?sp:[badge,msg].concat(tips||[]).filter(Boolean).join('. '));const g=$('cgrade');g.hidden=!badge;g.className='grade'+(cls?' '+cls:'');$('cbadge').textContent=badge||'';$('cicon').textContent={best:'!',good:'✓',inacc:'?!',mist:'?',blun:'??'}[cls]||'i';
+function coach(badge,cls,msg,tips,sp){if(view==='play'&&sp!==null)say(sp!==undefined?sp:[badge,msg].concat(tips||[]).filter(Boolean).join('. '));const g=$('cgrade');g.hidden=!badge;g.className='grade'+(cls?' '+cls:'');$('cbadge').textContent=badge||'';$('cicon').textContent={great:'!!',best:'!',good:'✓',inacc:'?!',mist:'?',blun:'??'}[cls]||'i';
   $('cmsg').innerHTML=msg||'';$('ctips').innerHTML=(tips||[]).map(t=>`<li>${t}</li>`).join('');
   $('cretry').hidden=!['inacc','mist','blun'].includes(cls);$('gundo').hidden=!$('cretry').hidden;
   $('cbad').hidden=!(G.lines&&G.lines.bad);$('cgood').hidden=!(G.lines&&G.lines.good)}
@@ -1083,17 +1162,17 @@ function gSeg(){document.querySelectorAll('#glvl button').forEach(b=>b.setAttrib
   document.querySelectorAll('#gcol button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(G.next||G.me)));
   $('gcoach').checked=G.coach;$('gnote').hidden=!G.next||G.next===G.me}
 function gShow(anim){if(view!=='play')return;const s=cur();UI.onMove=gPlayer;UI.mover=G.me;UI.lock=G.busy||!!G.over||s.t!==G.me;
-  setBoard(s,{orient:G.flip?opp(G.me):G.me,last:G.mv.length?G.mv[G.mv.length-1].m:null,anim,marks:G.marks});
+  setBoard(s,{orient:G.flip?opp(G.me):G.me,last:G.mv.length?G.mv[G.mv.length-1].m:null,anim,marks:G.marks,arrows:G.arrows});
   $('evalbar').classList.toggle('flip',(G.flip?opp(G.me):G.me)==='b');
   gBars();gMoves();$('gundo').disabled=G.busy||!G.mv.some(e=>e.by===G.me);$('ghint').disabled=G.busy||!!G.over}
-function gSave(){SAVE.g={me:G.me,lvl:G.lvl,coach:G.coach,flip:G.flip,u:G.mv.map(e=>uci(e.m)),c:G.mv.map(e=>e.cls||'')};save()}
+function gSave(){SAVE.g={me:G.me,lvl:G.lvl,coach:G.coach,flip:G.flip,u:G.mv.map(e=>uci(e.m)),c:G.mv.map(e=>e.cls||''),w:G.mv.map(e=>typeof e.wl==='number'?Math.round(e.wl*10)/10:null),b:G.mv.map(e=>e.bu||'')};save()}
 function gPush(n,m,by,cls){const s=cur();G.mv.push({m,san:san(s,m),by,cls:cls||''});G.hist.push(n)}
-function gNew(me){G.gen++;G.lines=null;G.me=me;G.next=null;G.hist=[parseFEN(START)];G.mv=[];G.over='';G.busy=false;G.marks={};G.hint=null;G.pre=null;
+function gNew(me){G.gen++;$('gsum').hidden=true;G.lines=null;G.me=me;G.next=null;G.hist=[parseFEN(START)];G.mv=[];G.over='';G.busy=false;G.marks={};G.arrows=[];G.hint=null;G.pre=null;
   coach('','','משחק חדש! אחרי כל מהלך שלכם אגיד מה דעתי, ואם יש טעות — אראה מה עדיף. אפשר לבטל מהלך בכל רגע.',me==='b'?['היריב משחק בלבן ופותח.']:['אתם בלבן — אתם פותחים. נסו להשתלט על המרכז.'],me==='b'?'משחק חדש! הפעם אתם בשחור, והיריב פותח. בהצלחה!':'משחק חדש! אתם בלבן, אז אתם פותחים. בהצלחה!');
   meter(0);gSeg();gSave();gShow();if(me==='b')gAI();else gPre()}
 function gPre(){if(!sfOn()||G.over)return null;const s=cur();if(s.t!==G.me)return null;const fen=toFEN(s);
   if(G.pre&&G.pre.fen===fen&&G.pre.gen===G.gen)return G.pre.p;
-  const gen=G.gen,p=sfAsk(s,800).then(r=>{if(r&&gen===G.gen&&!G.busy&&toFEN(cur())===fen)meter(r.sc);return r});
+  const gen=G.gen,p=sfAsk(s,800,20,2).then(r=>{if(r&&gen===G.gen&&!G.busy&&toFEN(cur())===fen)meter(r.sc);return r});
   G.pre={fen,gen,p};return p}
 async function aiPick(n){const L=LV[G.lvl];
   if(L.sf&&sfOn()){const r=await sfAsk(n,L.sf,L.skill),m=r&&legal(n).find(x=>uci(x)===r.best);if(m)return{m,sc:r.sc}}
@@ -1102,43 +1181,71 @@ function afterAI(sc){if(sfOn()&&!G.over)gPre();else if(!G.over)meter(-sc)}
 async function gAI(){const gen=G.gen,n=cur();G.busy=true;gShow();
   const pk=await aiPick(n);if(gen!==G.gen)return;
   const am=pk.m,sn=san(n,am),first=!G.mv.length;
-  gPush(make(n,am),am,opp(G.me));G.busy=false;const st=gStatus();if(st)G.over=st;
-  coach('','',`היריב שיחק ${bd(sn)}. תורכם!`,st?[gEndText(st)]:notes(cur()),(first?'היריב פתח. ':'')+(st?endSay(st):notesSay(cur())||'תורכם!'));if(st==='mate')meter(-MATE);gShow(am);gSave();afterAI(pk.sc)}
+  gPush(make(n,am),am,opp(G.me));G.busy=false;const st=gStatus();if(st)G.over=st;G.arrows=threatArrows(cur());
+  coach('','',`היריב שיחק ${bd(sn)}. תורכם!`,st?[gEndText(st)]:notes(cur()),(first?'היריב פתח. ':'')+(st?endSay(st):notesSay(cur())||'תורכם!'));if(st==='mate')meter(-MATE);gShow(am);gSave();if(G.over)gSum();afterAI(pk.sc)}
 async function coachData(s,m,n,gen){
-  if(sfOn()){const fen=toFEN(s),bp=G.pre&&G.pre.fen===fen&&G.pre.gen===gen?G.pre.p:sfAsk(s,800);
+  if(sfOn()){const fen=toFEN(s),bp=G.pre&&G.pre.fen===fen&&G.pre.gen===gen?G.pre.p:sfAsk(s,800,20,2);
     const before=await bp;if(gen!==G.gen)return null;
     const after=before&&before.best?await sfAsk(n,800):null;if(gen!==G.gen)return null;
-    if(before&&after){const u=uci(m),best={u:before.best,sc:before.sc};
-      return{rb:{list:u===before.best?[best]:[best,{u,sc:-after.sc}]},ra:after.best?{list:[{u:after.best,sc:after.sc}]}:null,
+    if(before&&after){const u=uci(m),best={u:before.best,sc:before.sc},L2=(before.lines||[])[1],sec=L2&&L2.pv[0]&&L2.pv[0]!==before.best?{u:L2.pv[0],sc:L2.sc}:null;
+      const list=[best];if(sec&&sec.u!==u)list.push(sec);if(u!==before.best)list.push({u,sc:-after.sc});
+      return{rb:{list},ra:after.best?{list:[{u:after.best,sc:after.sc}]}:null,
         bestPv:before.pv&&before.pv[0]===before.best?before.pv:[before.best],refPv:after.best?(after.pv&&after.pv[0]===after.best?after.pv:[after.best]):[]}}}
   const rb=await ask(s,3,800);if(gen!==G.gen)return null;return{rb,ra:null,bestPv:rb.list.length?rb.list[0].pv:[],refPv:null}}
 async function gPlayer(m){const s=cur(),gen=G.gen,n=make(s,m);
-  gPush(n,m,G.me);G.marks={};G.hint=null;G.lines=null;
+  gPush(n,m,G.me);G.marks={};G.arrows=[];G.hint=null;G.lines=null;$('gsum').hidden=true;
   let st=gStatus();
-  if(st){G.over=st;if(st==='mate')celebrate();coach(st==='mate'?'ניצחון!':'',st==='mate'?'best':'',gEndText(st),[],endSay(st));if(st==='mate')meter(MATE);gShow(m);gSave();return}
+  if(st){G.over=st;if(st==='mate')celebrate();coach(st==='mate'?'ניצחון!':'',st==='mate'?'best':'',gEndText(st),[],endSay(st));if(st==='mate')meter(MATE);gShow(m);gSave();gSum();return}
   G.busy=true;gShow(m);
   let cd=null;
   if(G.coach){coach('','','<span class="dot"></span>המאמן בודק את המהלך…',[]);cd=await coachData(s,m,n,gen);if(gen!==G.gen)return}
   const pk=await aiPick(n);if(gen!==G.gen)return;
   let gr=null,lines={main:[],tip:[]};
-  if(cd&&cd.rb&&cd.rb.list.length){gr=grade(cd.rb,uci(m));G.mv[G.mv.length-1].cls=gr.c;if(!cd.refPv&&pk.ra)cd.refPv=pk.ra.list[0].pv;if(!cd.ra)cd.ra=pk.ra;lines=explain(s,m,gr,n,cd)}
+  if(cd&&cd.rb&&cd.rb.list.length){gr=grade(cd.rb,uci(m));
+    if(gr.only&&!m.c&&!inCheck(s,s.t)){gr.c='great';gr.g='המהלך היחיד!'}
+    const me_=G.mv[G.mv.length-1];me_.cls=gr.c;me_.wl=gr.wl;me_.bu=gr.best.u;
+    if(gr.c==='mist'||gr.c==='blun')mpAdd(s,m,gr,cd);if(!cd.refPv&&pk.ra)cd.refPv=pk.ra.list[0].pv;if(!cd.ra)cd.ra=pk.ra;lines=explain(s,m,gr,n,cd)}
   const am=pk.m,sn=san(n,am);
   await wait(250);if(gen!==G.gen)return;
-  gPush(make(n,am),am,opp(G.me));G.busy=false;st=gStatus();if(st)G.over=st;
+  gPush(make(n,am),am,opp(G.me));G.busy=false;st=gStatus();if(st)G.over=st;G.arrows=threatArrows(cur());
   const after=lines.tip.concat([`היריב שיחק ${bd(sn)}.`],st?[gEndText(st)]:notes(cur()));
-  if(gr){const def={best:'מהלך חזק — אחד הטובים בעמדה.',good:'מהלך סביר, המשיכו כך.',inacc:'יש מהלך טוב יותר.',mist:'המהלך הזה מחליש אתכם.',blun:'המהלך הזה מפסיד חומר.'}[gr.c];
+  if(gr){const def={great:'מצאתם את המהלך היחיד!',best:'מהלך חזק — אחד הטובים בעמדה.',good:'מהלך סביר, המשיכו כך.',inacc:'יש מהלך טוב יותר.',mist:'המהלך הזה מחליש אתכם.',blun:'המהלך הזה מפסיד חומר.'}[gr.c];
     coach(gr.g,gr.c,lines.main.length?lines.main.map(t=>'<span class="ln">'+t+'</span>').join(''):def,after,friendly(gr,s,m,n,cd||{},am,st))}
   else coach('','',after[0],after.slice(1),friendly(null,s,m,n,{},am,st));
-  if(st==='mate')meter(-MATE);gShow(am);gSave();afterAI(pk.sc)}
-function gUndo(){if(G.busy||!G.mv.some(e=>e.by===G.me))return;
-  while(G.mv.length){const e=G.mv.pop();G.hist.pop();if(e.by===G.me)break}
-  G.over='';G.marks={};G.hint=null;G.lines=null;coach('','','ביטלנו. נסו מהלך אחר — אני כאן.',[],any(['בסדר, ביטלנו. נסו משהו אחר.','אין בעיה, ננסה שוב.','ביטלנו. קחו את הזמן.']));gShow();gSave();gPre()}
+  if(st==='mate')meter(-MATE);gShow(am);gSave();if(G.over)gSum();afterAI(pk.sc)}
+/* ---- post-game summary: accuracy (Lichess formula per move), grade counts, worst moments ---- */
+const ACC=wl=>Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*wl)-3.1669));
+function gSum(){const el=$('gsum'),my=G.mv.map((e,i)=>({e,i})).filter(x=>x.e.by===G.me&&x.e.cls);
+  if(!my.length){el.hidden=true;return false}
+  const ws=my.filter(x=>typeof x.e.wl==='number'),acc=ws.length?Math.round(ws.reduce((a,x)=>a+ACC(x.e.wl),0)/ws.length):null;
+  $('gsacc').textContent=acc==null?'':`דיוק ${acc}%`;$('gsbar').style.width=(acc||0)+'%';
+  const K=[['great','!!','המהלך היחיד'],['best','!','מצוין'],['good','✓','טוב'],['inacc','?!','אי-דיוק'],['mist','?','טעות'],['blun','??','טעות חמורה']];
+  $('gschips').innerHTML=K.map(([c,g,t])=>{const n=my.filter(x=>x.e.cls===c).length;return n?`<span class="gchip ${c}"><b>${g}</b>${n} ${t}</span>`:''}).join('');
+  const bad=my.filter(x=>['inacc','mist','blun'].includes(x.e.cls)).sort((a,b)=>(b.e.wl||0)-(a.e.wl||0)).slice(0,3);
+  $('gskeys').innerHTML=bad.length?bad.map(x=>{const s=G.hist[x.i],bm=x.e.bu&&legal(s).find(q=>uci(q)===x.e.bu);
+      return`<li><span>מהלך ${s.n}: <b><bdi dir="ltr">${x.e.san}${SUF[x.e.cls]||''}</bdi></b>${bm?` · עדיף <b><bdi dir="ltr">${san(s,bm)}</bdi></b>`:''}</span><button class="btn" data-i="${x.i}">שחקו מכאן</button></li>`}).join('')
+    :'<li class="clean">משחק נקי, בלי טעויות. כל הכבוד!</li>';
+  const due=mpDue().length;$('gsprac').hidden=!due;$('gsprac').querySelector('.bl').textContent=`תרגלו את הטעויות (${due})`;
+  el.hidden=false;return true}
+function gFrom(i){const e=G.mv[i];if(G.busy||!e||e.by!==G.me)return;G.gen++;
+  G.hist=G.hist.slice(0,i+1);G.mv=G.mv.slice(0,i);G.over='';G.busy=false;G.lines=null;G.hint=null;G.pre=null;G.marks={};G.arrows=[{f:e.m.f,t:e.m.t,c:'y'}];$('gsum').hidden=true;
+  coach('','',`חזרנו לרגע שבו שיחקתם ${bd(e.san)}. הפעם נסו מהלך אחר.`,['החץ הכתום מראה מה שיחקתם אז.'],'חזרנו לרגע של הטעות. הפעם נסו מהלך אחר.');
+  gShow();gSave();gPre();const sg=document.querySelector('.stage');if(sg)sg.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
+$('gskeys').onclick=e=>{const b=e.target.closest('[data-i]');if(b)gFrom(+b.dataset.i)};
+$('gsprac').onclick=()=>{PZ.mode='mine';SAVE.pm='mine';save();PZ.z=null;PZ.mi=null;location.hash='#puzzles'};
+$('gsclose').onclick=()=>{$('gsum').hidden=true};
+$('gsumb').onclick=()=>{const el=$('gsum');if(!el.hidden){el.hidden=true;return}
+  if(gSum())el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'});else coach('','','הסיכום יופיע אחרי שתשחקו כמה מהלכים כשהערות המאמן פועלות.',[])};
+function gUndo(){if(G.busy||!G.mv.some(e=>e.by===G.me))return;let u=null;$('gsum').hidden=true;
+  while(G.mv.length){const e=G.mv.pop();G.hist.pop();if(e.by===G.me){u=e;break}}
+  const was=u&&['inacc','mist','blun'].includes(u.cls);
+  G.over='';G.marks={};G.arrows=was?[{f:u.m.f,t:u.m.t,c:'y'}]:[];G.hint=null;G.lines=null;coach('','','ביטלנו. נסו מהלך אחר — אני כאן.',was?['החץ הכתום מראה את המהלך שביטלנו.']:[],any(['בסדר, ביטלנו. נסו משהו אחר.','אין בעיה, ננסה שוב.','ביטלנו. קחו את הזמן.']));gShow();gSave();gPre()}
 async function gHint(){const s=cur();if(G.busy||G.over||s.t!==G.me)return;
-  if(G.hint&&G.hint.s===s){const m=G.hint.m;G.marks={[m.f]:'hint',[m.t]:'hint'};coach('רמז','',`נסו ${bd(san(s,m))}.`,[],`נסו ${sayMove(s,m)}.`);gShow();return}
+  if(G.hint&&G.hint.s===s){const m=G.hint.m;G.marks={[m.f]:'hint'};G.arrows=[{f:m.f,t:m.t,c:'b'}];coach('רמז','',`נסו ${bd(san(s,m))}.`,[],`נסו ${sayMove(s,m)}.`);gShow();return}
   const gen=G.gen;G.busy=true;gShow();coach('','','<span class="dot"></span>מחפש רעיון…',[]);
   const p=gPre(),r=p?await p:null;if(gen!==G.gen)return;
   let u=r&&r.best;if(!u){const q=await ask(s,3,800);if(gen!==G.gen)return;u=q.list[0].u}
-  G.busy=false;const m=legal(s).find(x=>uci(x)===u);G.hint={s,m};G.marks={[m.f]:'hint'};
+  G.busy=false;const m=legal(s).find(x=>uci(x)===u);G.hint={s,m};G.marks={[m.f]:'hint'};G.arrows=[];
   coach('רמז','',`חפשו מהלך עם ה${NAME[lk(m.p)]} שב-${bd(sqn(m.f))}.`,['לחצו שוב על "רמז" כדי לראות לאן להזיז אותו.'],any(['רמז: ','טיפ קטן: '])+`נסו להזיז את ה${nm(m.p)} ${sqTo('מ',m.f)}.`);gShow()}
 function gEnter(){sfStart();engLabel();gSeg();gShow();if(!G.busy&&!G.over&&cur().t!==G.me)gAI();else gPre()}
 $('glvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;G.lvl=+b.dataset.v;gSeg();gBars();gSave()};
@@ -1150,19 +1257,20 @@ $('gflip').onclick=()=>{G.flip=!G.flip;gSave();gShow()};
 $('cbad').onclick=()=>gPreview('bad');$('cgood').onclick=()=>gPreview('good');$('gundo').onclick=gUndo;$('cretry').onclick=gUndo;$('ghint').onclick=gHint;
 (function gLoad(){const g=SAVE.g;G.hist=[parseFEN(START)];
   if(g){G.me=g.me==='b'?'b':'w';G.lvl=[0,1,2,3].includes(g.lvl)?g.lvl:0;G.coach=g.coach!==false;G.flip=!!g.flip;
-    for(let i=0;i<(g.u||[]).length;i++){const s=cur(),m=legal(s).find(x=>uci(x)===g.u[i]);if(!m)break;gPush(make(s,m),m,s.t,(g.c||[])[i])}
+    for(let i=0;i<(g.u||[]).length;i++){const s=cur(),m=legal(s).find(x=>uci(x)===g.u[i]);if(!m)break;gPush(make(s,m),m,s.t,(g.c||[])[i]);const e=G.mv[G.mv.length-1],w=(g.w||[])[i];if(typeof w==='number')e.wl=w;if((g.b||[])[i])e.bu=g.b[i]}
     G.over=gStatus()}
   if(G.mv.length)coach('','',G.over?gEndText(G.over):'ממשיכים מאיפה שעצרתם. בהצלחה!',[]);
+  if(G.over)gSum();
   else coach('','','שלום! אני המאמן. אחרי כל מהלך שלכם אגיד מה דעתי, ואם יש טעות — אראה מה עדיף. אפשר לבטל מהלך בכל רגע.',['אתם בלבן — אתם פותחים. נסו להשתלט על המרכז.'])})();
 
 /* ---------- views ---------- */
-const V={learn:lEnter,puzzles:()=>{pHead();pEnter(true);if(PZ.mode==='inf')infFill()},play:gEnter};
+const V={learn:lEnter,puzzles:()=>{pHead();if(PZ.mode==='mine'&&(!PZ.z||(PZ.ok&&mpDue().length)))mineNext();else pEnter(true);if(PZ.mode==='inf')infFill()},play:gEnter};
 function show(v){if(!V[v])v='learn';if(view&&view!==v&&VOICE.eng.ok())VOICE.eng.stop();view=v;document.body.dataset.view=v;
   for(const k in V)$('v-'+k).hidden=k!==v;
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   V[v]()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
-lLoad(L.i);if(PZ.mode==='inf')infNext();else pLoad(PZ.i);show(location.hash.slice(1));
+lLoad(L.i);if(PZ.mode==='inf')infNext();else if(PZ.mode==='mine')mineNext();else pLoad(PZ.i);show(location.hash.slice(1));
 }
 </script>
 <script>

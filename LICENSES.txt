@@ -2,9 +2,12 @@
 ========================
 
 1. Stockfish (מנוע השחמט)
-   הקובץ stockfish.js (Stockfish 10, גרסת Stockfish.js של Nathan Rugg) נטען בזמן ריצה,
-   ומופץ ברישיון GNU General Public License גרסה 3 (GPLv3).
-   קוד המקור: https://github.com/official-stockfish/Stockfish
+   האפליקציה משתמשת ב-Stockfish דרך Stockfish.js של Nathan Rugg. שניהם מופצים ברישיון
+   GNU General Public License גרסה 3 (GPLv3):
+   - stockfish-19-lite-single.js ו-stockfish-19-lite-single.wasm (Stockfish 19), אם הם נמצאים ליד index.html.
+     קוד המקור של הגרסה הזו: https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.1
+   - אחרת stockfish.js (Stockfish 10, גרסת Stockfish.js 10.0.2), שנטען בזמן ריצה.
+   קוד המקור של Stockfish: https://github.com/official-stockfish/Stockfish
    גרסת הדפדפן: https://github.com/nmrugg/stockfish.js
    טקסט הרישיון: https://www.gnu.org/licenses/gpl-3.0.html
 
